@@ -1,6 +1,6 @@
 name: Bug report
 description: Something in the services, their tests or the build does not work as described
-title: "[Bug]: "
+title: "Transactional Outbox - [Bug]: "
 labels: [ "bug" ]
 body:
   - type: markdown

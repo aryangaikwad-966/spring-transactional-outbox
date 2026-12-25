@@ -1,5 +1,6 @@
 package io.github.outbox.order.api;
 
+import io.github.outbox.order.domain.OrderService;
 import io.github.outbox.order.domain.OutboxEventRedeliveryService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -20,8 +21,8 @@ import java.util.UUID;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-@WebMvcTest(AdminOutboxController.class)
-@Import(AdminOutboxControllerDisabledIntegrationTest.FixedClockConfiguration.class)
+@WebMvcTest(OrderController.class)
+@Import({AdminOutboxControllerDisabledIntegrationTest.FixedClockConfiguration.class, OrderExceptionHandler.class})
 @TestPropertySource(properties = "app.admin.redelivery.enabled=false")
 class AdminOutboxControllerDisabledIntegrationTest {
 
@@ -29,6 +30,9 @@ class AdminOutboxControllerDisabledIntegrationTest {
 
     @Autowired
     private MockMvc mvc;
+
+    @MockitoBean
+    private OrderService orderService;
 
     @MockitoBean
     private OutboxEventRedeliveryService redeliveryService;
