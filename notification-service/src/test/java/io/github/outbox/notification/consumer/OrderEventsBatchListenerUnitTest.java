@@ -135,6 +135,10 @@ class OrderEventsBatchListenerUnitTest {
     @DisplayName("UT onOrderEvents() when the second event fails should store the first and report the failing index")
     void onOrderEvents_whenSecondEventFails_shouldStoreTheFirstAndReportTheFailingIndex() {
         // given
+        // the first event succeeds; only the second one fails. Without this stub the
+        // strict stubs of MockitoExtension reject the first notify() call, because the
+        // only stubbing would be the one for the second event.
+        when(notificationService.notify(FIRST_EVENT_ID, FIRST_EVENT)).thenReturn(Optional.empty());
         doThrow(new IllegalStateException("insert failed"))
                 .when(notificationService).notify(SECOND_EVENT_ID, SECOND_EVENT);
 
